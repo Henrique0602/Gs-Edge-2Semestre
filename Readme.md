@@ -7,7 +7,7 @@ Sistema de monitoramento em tempo real do consumo energético utilizando ESP32, 
 ## 👥 Integrantes
 
 - **Henrique Brigo** - RM: 15133
-- **Piettra Satollo ** - RM: 562538
+- **Piettra Satollo** - RM: 562538
 - **Raul Laguna** - RM: 562684
 
 
@@ -314,5 +314,6 @@ if (alertaAtivo) {
 
 ### 📦 Repositório GitHub
 [https://github.com/seu-usuario/seu-repositorio](https://github.com/seu-usuario/seu-repositorio)
+
 
 
