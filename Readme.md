@@ -268,20 +268,6 @@ if (alertaAtivo) {
 
 ---
 
-## 📁 Estrutura do Repositório
-```
-.
-├── README.md
-├── sketch.ino              # Código ESP32 (Arduino)
-├── diagram.json            # Diagrama Wokwi
-├── flows.json              # Fluxo Node-RED
-└── images/
-    ├── circuito.png
-    ├── dashboard.png
-    └── arquitetura.png
-```
-
----
 
 ## 🎯 Resultados Obtidos
 
@@ -314,6 +300,7 @@ if (alertaAtivo) {
 
 ### 📦 Repositório GitHub
 [https://github.com/seu-usuario/seu-repositorio](https://github.com/seu-usuario/seu-repositorio)
+
 
 
 
