@@ -298,8 +298,7 @@ if (alertaAtivo) {
 ### 🎥 Vídeo Explicativo
 [Assistir no YouTube](https://youtu.be/0kzfvn3xSDY)
 
-### 📦 Repositório GitHub
-[https://github.com/seu-usuario/seu-repositorio](https://github.com/seu-usuario/seu-repositorio)
+
 
 
 
