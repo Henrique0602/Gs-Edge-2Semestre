@@ -307,10 +307,10 @@ if (alertaAtivo) {
 ## 📹 Links Importantes
 
 ### 🔗 Simulação Wokwi
-[https://wokwi.com/projects/seu-projeto-id]([https://wokwi.com/projects/seu-projeto-id](https://wokwi.com/projects/448193417240953857))
+[Acessar Simulação no Wokwi](https://wokwi.com/projects/448193417240953857)
 
 ### 🎥 Vídeo Explicativo
-[https://www.youtube.com/watch?v=seu-video]([https://www.youtube.com/watch?v=seu-video](https://youtu.be/0kzfvn3xSDY))
+[Assistir no YouTube](https://youtu.be/0kzfvn3xSDY)
 
 ### 📦 Repositório GitHub
 [https://github.com/seu-usuario/seu-repositorio](https://github.com/seu-usuario/seu-repositorio)
