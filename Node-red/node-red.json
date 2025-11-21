@@ -1,0 +1,272 @@
+[
+    {
+        "id": "701dc8f73f21f50a",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "4bbbd7986d53e292",
+        "type": "mqtt in",
+        "z": "701dc8f73f21f50a",
+        "name": "",
+        "topic": "henrique/energia",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "mqtt_broker",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 820,
+        "y": 1040,
+        "wires": [
+            [
+                "583b8cfb2f711852"
+            ]
+        ]
+    },
+    {
+        "id": "583b8cfb2f711852",
+        "type": "json",
+        "z": "701dc8f73f21f50a",
+        "name": "Parse JSON",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 1050,
+        "y": 1040,
+        "wires": [
+            [
+                "cf30631131f34103",
+                "7183a45e17fd4964"
+            ]
+        ]
+    },
+    {
+        "id": "cf30631131f34103",
+        "type": "function",
+        "z": "701dc8f73f21f50a",
+        "name": "Separa Dados",
+        "func": "\nvar consumo = {\n    payload: msg.payload.consumo\n};\n\n\nvar eco = {\n    payload: msg.payload.modoEco === 1 ? \"🌱 ATIVADO\" : \"❌ DESATIVADO\"\n};\n\n\nvar alerta = {\n    payload: msg.payload.alerta === 1 ? \"⚠️ ALERTA!\" : \"✓ Normal\"\n};\n\nreturn [consumo, consumo_grafico, eco, alerta];",
+        "outputs": 4,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1260,
+        "y": 1040,
+        "wires": [
+            [
+                "91f037b00dc1fd11"
+            ],
+            [
+                "b15d09c6b8f54b4d"
+            ],
+            [
+                "3f12c3ad981bbf80"
+            ],
+            [
+                "01764580f2552463"
+            ]
+        ]
+    },
+    {
+        "id": "91f037b00dc1fd11",
+        "type": "ui_gauge",
+        "z": "701dc8f73f21f50a",
+        "name": "Gauge Consumo",
+        "group": "21257ccb3fd0aebe",
+        "order": 1,
+        "width": 6,
+        "height": 4,
+        "gtype": "gage",
+        "title": "Consumo de Energia",
+        "label": "unidades",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "4095",
+        "colors": [
+            "#00b500",
+            "#ffff00",
+            "#ca3838"
+        ],
+        "seg1": "1200",
+        "seg2": "3000",
+        "diff": false,
+        "className": "",
+        "x": 1630,
+        "y": 1020,
+        "wires": []
+    },
+    {
+        "id": "b15d09c6b8f54b4d",
+        "type": "ui_chart",
+        "z": "701dc8f73f21f50a",
+        "name": "Gráfico Histórico",
+        "group": "21257ccb3fd0aebe",
+        "order": 2,
+        "width": 6,
+        "height": 4,
+        "label": "HIstorico de Consumo",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "0",
+        "ymax": "4095",
+        "removeOlder": 1,
+        "removeOlderPoints": "",
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 1620,
+        "y": 1140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3f12c3ad981bbf80",
+        "type": "ui_text",
+        "z": "701dc8f73f21f50a",
+        "group": "d0a55adb8a080f4b",
+        "order": 1,
+        "width": 6,
+        "height": 2,
+        "name": "Status Eco",
+        "label": "Modo Econômico:",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1550,
+        "y": 1220,
+        "wires": []
+    },
+    {
+        "id": "01764580f2552463",
+        "type": "ui_text",
+        "z": "701dc8f73f21f50a",
+        "group": "d0a55adb8a080f4b",
+        "order": 2,
+        "width": 6,
+        "height": 2,
+        "name": "Status Alerta",
+        "label": "Status",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1450,
+        "y": 1320,
+        "wires": []
+    },
+    {
+        "id": "7183a45e17fd4964",
+        "type": "debug",
+        "z": "701dc8f73f21f50a",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1140,
+        "y": 1280,
+        "wires": []
+    },
+    {
+        "id": "mqtt_broker",
+        "type": "mqtt-broker",
+        "name": "HiveMQ Public",
+        "broker": "mqtt.broker.hivemq.com",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "21257ccb3fd0aebe",
+        "type": "ui_group",
+        "name": "Monitoramento",
+        "tab": "2928446e078686c0",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "d0a55adb8a080f4b",
+        "type": "ui_group",
+        "name": "Controles",
+        "tab": "2928446e078686c0",
+        "order": 2,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "2928446e078686c0",
+        "type": "ui_tab",
+        "name": "Sistema de Energia",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "7e6d461d1f8a8f94",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
